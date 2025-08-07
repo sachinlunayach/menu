@@ -32,3 +32,4 @@ google
 tweepy
 instabot
 facebook-sdk
+docker

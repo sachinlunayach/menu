@@ -208,9 +208,9 @@ def show_container_management():
     # Container operations
     st.subheader("🔧 Container Operations")
     
-        col1, col2 = st.columns(2)
-        
-        with col1:
+    col1, col2 = st.columns(2)
+    
+    with col1:
         st.markdown("### 🚀 Create & Run Container")
         image_name = st.text_input("Image Name:", placeholder="nginx:latest")
         container_name = st.text_input("Container Name (optional):", placeholder="my-nginx")
@@ -226,14 +226,14 @@ def show_container_management():
                 command += f" {image_name}"
                 
                 success, output = run_docker_command(command)
-                        if success:
+                if success:
                     st.success("✅ Container started successfully!")
                 else:
                     st.error(f"❌ Error: {output}")
             else:
                 st.warning("⚠️ Please enter an image name")
-            
-            with col2:
+    
+    with col2:
         st.markdown("### 🛑 Container Control")
         containers = get_containers()
         if containers:
@@ -274,7 +274,7 @@ def show_container_management():
     if containers:
         df = pd.DataFrame(containers)
         st.dataframe(df[['Names', 'Image', 'Status', 'Ports']] if 'Names' in df.columns else df)
-                    else:
+    else:
         st.info("No containers found")
 
 def show_docker_compose():
@@ -319,14 +319,14 @@ def show_dockerfile_generator():
     
     st.markdown("### 🤖 AI-Powered Dockerfile Generation")
     
-            app_description = st.text_area(
-                "Describe your application:",
+    app_description = st.text_area(
+        "Describe your application:",
         placeholder="A Python Flask web application with Redis cache and PostgreSQL database...",
         height=100
-            )
-            
-            if st.button("🤖 Generate Dockerfile"):
-                if app_description:
+    )
+    
+    if st.button("🤖 Generate Dockerfile"):
+        if app_description:
             # Simple template-based generation
             if "python" in app_description.lower() or "flask" in app_description.lower():
                 dockerfile_content = """# Use the official Python runtime as a parent image
@@ -356,7 +356,7 @@ EXPOSE 5000
 
 # Run the application
 CMD ["python", "app.py"]"""
-                        else:
+            else:
                 dockerfile_content = """# Use a base image
 FROM ubuntu:20.04
 
@@ -383,11 +383,11 @@ CMD ["echo", "Please customize this Dockerfile for your application"]"""
             
             st.code(dockerfile_content, language='dockerfile')
                         
-                        # Download button
-                        st.download_button(
-                            label="💾 Download Dockerfile",
-                            data=dockerfile_content,
-                            file_name="Dockerfile",
+            # Download button
+            st.download_button(
+                label="💾 Download Dockerfile",
+                data=dockerfile_content,
+                file_name="Dockerfile",
                 mime="text/plain"
             )
         else:
@@ -422,7 +422,7 @@ def show_ai_assistant():
                 command = "docker images"
             elif "build" in request_lower and "image" in request_lower:
                 command = "docker build -t"
-                            else:
+            else:
                 command = "docker ps"
             
             st.code(command, language='bash')
@@ -453,7 +453,7 @@ def show_system_info():
     # System stats
     col1, col2 = st.columns(2)
     
-                with col1:
+    with col1:
         st.subheader("📦 Images")
         images = get_images()
         if images:
@@ -462,8 +462,8 @@ def show_system_info():
         else:
             st.info("No images found")
     
-                with col2:
-        st.subheader("🌐 Networks")
+    with col2:
+        st.subheader("�� Networks")
         try:
             result = subprocess.run(['docker', 'network', 'ls', '--format', '{{.Name}}'], 
                                   capture_output=True, text=True)

@@ -101,10 +101,10 @@ def show_system_tools():
     
     # System Information
     st.subheader("🖥️ System Information")
-        
-        col1, col2 = st.columns(2)
     
-        with col1:
+    col1, col2 = st.columns(2)
+
+    with col1:
         st.write("**CPU Information:**")
         st.write(f"CPU Count: {psutil.cpu_count()}")
         st.write(f"CPU Usage: {psutil.cpu_percent(interval=1)}%")
@@ -114,7 +114,7 @@ def show_system_tools():
         st.write(f"Total: {disk.total / (1024**3):.2f} GB")
         st.write(f"Used: {disk.used / (1024**3):.2f} GB")
         st.write(f"Free: {disk.free / (1024**3):.2f} GB")
-    
+
     with col2:
         st.write("**Network Information:**")
         network = psutil.net_io_counters()
@@ -183,8 +183,8 @@ def show_communication_tools():
             except Exception as e:
                 st.error(f"❌ Error sending WhatsApp message: {str(e)}")
                 st.info("Note: PyWhatKit requires a display connection. This feature works best in desktop environments.")
-            else:
-                st.warning("⚠️ Please enter phone number and message")
+        else:
+            st.warning("⚠️ Please enter phone number and message")
     
     # SMS Sending (Twilio)
     st.subheader("📱 SMS Sender (Twilio)")
@@ -212,8 +212,8 @@ def show_communication_tools():
                 st.success(f"✅ SMS sent successfully! SID: {message.sid}")
             except Exception as e:
                 st.error(f"❌ Error sending SMS: {str(e)}")
-            else:
-                st.warning("⚠️ Please fill in all Twilio configuration fields")
+        else:
+            st.warning("⚠️ Please fill in all Twilio configuration fields")
     
     # Phone Call (Twilio)
     st.subheader("📞 Phone Call (Twilio)")
@@ -236,8 +236,8 @@ def show_communication_tools():
                 st.success(f"✅ Phone call initiated! Call SID: {call.sid}")
             except Exception as e:
                 st.error(f"❌ Error making phone call: {str(e)}")
-            else:
-                st.warning("⚠️ Please fill in all required fields")
+        else:
+            st.warning("⚠️ Please fill in all required fields")
 
 def show_web_social_tools():
     """Show web scraping and social media tools"""
