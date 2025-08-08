@@ -4,6 +4,8 @@ import time
 import sys
 import traceback
 import importlib
+import json
+from datetime import datetime
 
 # ================= Page Configuration =================
 st.set_page_config(
@@ -23,54 +25,155 @@ def safe_import_module(module_name, module_path):
         st.sidebar.error(f"⚠️ Failed to load {module_name}: {str(e)}")
         return None
 
-# Define module mappings
+# Define module mappings with enhanced metadata
 MODULE_MAPPINGS = {
-    "awsautomate": "modules.awsautomate",
-    "dockermenu": "modules.dockermenu", 
-    "GENAI": "modules.GENAI",
-    "github_automation": "modules.github_automation",
-    "iac": "modules.iac",
-    "kubernetesmenue": "modules.kubernetesmenue",
-    "linux": "modules.linux",
-    "ml_dashboard": "modules.ml_dashboard",
-    "ml_regress": "modules.ml_regress",
-    "promptengineeing": "modules.promptengineeing",
-    "pythonmenu": "modules.pythonmenu",
-    "testingagent": "modules.testingagent",
-    "webdev": "modules.webdev",
-    "projects": "modules.projects"
+    "awsautomate": {
+        "path": "modules.awsautomate",
+        "icon": "☁️",
+        "title": "AWS Automation",
+        "description": "Cloud infrastructure automation and management",
+        "category": "Cloud"
+    },
+    "dockermenu": {
+        "path": "modules.dockermenu",
+        "icon": "🐳",
+        "title": "Docker Management",
+        "description": "Container orchestration and deployment",
+        "category": "DevOps"
+    },
+    "GENAI": {
+        "path": "modules.GENAI",
+        "icon": "🤖",
+        "title": "Generative AI",
+        "description": "Advanced AI models and text generation",
+        "category": "AI"
+    },
+    "github_automation": {
+        "path": "modules.github_automation",
+        "icon": "📚",
+        "title": "GitHub Automation",
+        "description": "Repository management and CI/CD",
+        "category": "DevOps"
+    },
+    "iac": {
+        "path": "modules.iac",
+        "icon": "🏗️",
+        "title": "Infrastructure as Code",
+        "description": "Terraform and cloud provisioning",
+        "category": "Cloud"
+    },
+    "kubernetesmenue": {
+        "path": "modules.kubernetesmenue",
+        "icon": "⚙️",
+        "title": "Kubernetes",
+        "description": "Container orchestration platform",
+        "category": "DevOps"
+    },
+    "linux": {
+        "path": "modules.linux",
+        "icon": "🐧",
+        "title": "Linux Tools",
+        "description": "System administration utilities",
+        "category": "System"
+    },
+    "ml_dashboard": {
+        "path": "modules.ml_dashboard",
+        "icon": "📊",
+        "title": "ML Dashboard",
+        "description": "Machine learning analytics",
+        "category": "AI"
+    },
+    "ml_regress": {
+        "path": "modules.ml_regress",
+        "icon": "📈",
+        "title": "ML Regression",
+        "description": "Regression analysis tools",
+        "category": "AI"
+    },
+    "promptengineeing": {
+        "path": "modules.promptengineeing",
+        "icon": "💬",
+        "title": "Prompt Engineering",
+        "description": "AI prompt optimization",
+        "category": "AI"
+    },
+    "pythonmenu": {
+        "path": "modules.pythonmenu",
+        "icon": "🐍",
+        "title": "Python Tools",
+        "description": "Python development utilities",
+        "category": "Development"
+    },
+    "testingagent": {
+        "path": "modules.testingagent",
+        "icon": "🧪",
+        "title": "Testing Agent",
+        "description": "Automated testing framework",
+        "category": "Development"
+    },
+    "webdev": {
+        "path": "modules.webdev",
+        "icon": "🌐",
+        "title": "Web Development",
+        "description": "Frontend and backend tools",
+        "category": "Development"
+    },
+    "projects": {
+        "path": "modules.projects",
+        "icon": "��",
+        "title": "Project Management",
+        "description": "Project tracking and organization",
+        "category": "Management"
+    }
 }
 
 # Load all modules
 loaded_modules = {}
-for module_name, module_path in MODULE_MAPPINGS.items():
-    module = safe_import_module(module_name, module_path)
+for module_name, module_info in MODULE_MAPPINGS.items():
+    module = safe_import_module(module_name, module_info["path"])
     if module:
         loaded_modules[module_name] = module
 
-# ================= Enhanced Modern CSS =================
+# ================= Ultra Modern CSS Design =================
 st.markdown("""
 <style>
     /* Modern CSS Variables */
     :root {
-        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-        --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-        --warning-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-        --danger-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
-        --dark-bg: #0f0f23;
-        --card-bg: rgba(255, 255, 255, 0.1);
-        --text-primary: #ffffff;
-        --text-secondary: #b0b0b0;
-        --border-radius: 15px;
-        --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-        --transition: all 0.3s ease;
+        --primary-color: #6366f1;
+        --primary-dark: #4f46e5;
+        --secondary-color: #8b5cf6;
+        --accent-color: #06b6d4;
+        --success-color: #10b981;
+        --warning-color: #f59e0b;
+        --danger-color: #ef4444;
+        --dark-bg: #0f172a;
+        --darker-bg: #020617;
+        --card-bg: rgba(30, 41, 59, 0.8);
+        --card-hover: rgba(51, 65, 85, 0.9);
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #64748b;
+        --border-color: rgba(148, 163, 184, 0.2);
+        --border-radius: 16px;
+        --border-radius-lg: 24px;
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        --gradient-success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        --gradient-warning: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        --gradient-danger: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
     /* Global Styles */
     .main {
         background: var(--dark-bg);
         color: var(--text-primary);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
     
     /* Hide Streamlit branding */
@@ -78,63 +181,110 @@ st.markdown("""
     footer {visibility: hidden;}
     header {visibility: hidden;}
     
-    /* Enhanced Sidebar */
-    .css-1d391kg {
-        background: var(--primary-gradient);
-        backdrop-filter: blur(10px);
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
     }
     
-    /* Profile Card */
-    .profile-card {
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(15px);
+    ::-webkit-scrollbar-track {
+        background: var(--darker-bg);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        background: var(--border-color);
+        border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--text-muted);
+    }
+    
+    /* Enhanced Sidebar */
+    .css-1d391kg {
+        background: var(--darker-bg);
+        border-right: 1px solid var(--border-color);
+    }
+    
+    /* Navigation Menu */
+    .nav-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1rem 0;
+    }
+    
+    .nav-item {
+        display: flex;
+        align-items: center;
+        padding: 0.75rem 1rem;
         border-radius: var(--border-radius);
-        padding: 2rem;
-        margin-bottom: 2rem;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        text-align: center;
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: var(--transition);
+        margin-bottom: 0.25rem;
+        font-weight: 500;
+    }
+    
+    .nav-item:hover {
+        background: var(--card-bg);
+        color: var(--text-primary);
+        transform: translateX(4px);
+    }
+    
+    .nav-item.active {
+        background: var(--gradient-primary);
+        color: white;
         box-shadow: var(--shadow);
     }
     
-    .profile-image {
-        border-radius: 50%;
-        border: 4px solid rgba(255, 255, 255, 0.3);
-        margin-bottom: 1rem;
-        transition: var(--transition);
-    }
-    
-    .profile-image:hover {
-        transform: scale(1.05);
-        border-color: rgba(255, 255, 255, 0.6);
+    .nav-icon {
+        margin-right: 0.75rem;
+        font-size: 1.2rem;
     }
     
     /* Hero Section */
     .hero-container {
-        background: var(--primary-gradient);
+        background: var(--gradient-primary);
         padding: 4rem 2rem;
-        border-radius: var(--border-radius);
+        border-radius: var(--border-radius-lg);
         margin-bottom: 3rem;
         text-align: center;
-        box-shadow: var(--shadow);
+        box-shadow: var(--shadow-xl);
         position: relative;
         overflow: hidden;
     }
     
+    .hero-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        opacity: 0.3;
+    }
+    
     .hero-title {
         font-size: 3.5rem;
-        font-weight: 800;
+        font-weight: 900;
         margin-bottom: 1rem;
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        text-shadow: 0 4px 8px rgba(0,0,0,0.3);
         position: relative;
         z-index: 1;
+        background: linear-gradient(45deg, #ffffff, #f1f5f9);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
     }
     
     .hero-subtitle {
         font-size: 1.5rem;
         margin-bottom: 2rem;
-        opacity: 0.9;
+        opacity: 0.95;
         position: relative;
         z-index: 1;
+        font-weight: 300;
     }
     
     .hero-description {
@@ -144,6 +294,58 @@ st.markdown("""
         line-height: 1.8;
         position: relative;
         z-index: 1;
+        opacity: 0.9;
+    }
+    
+    /* Stats Grid */
+    .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin: 3rem 0;
+    }
+    
+    .stat-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(20px);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        text-align: center;
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--gradient-primary);
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary-color);
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+        color: var(--text-secondary);
+        font-weight: 500;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
     }
     
     /* Feature Cards */
@@ -156,14 +358,15 @@ st.markdown("""
     
     .feature-card {
         background: var(--card-bg);
-        backdrop-filter: blur(15px);
+        backdrop-filter: blur(20px);
         border-radius: var(--border-radius);
         padding: 2.5rem;
         box-shadow: var(--shadow);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        border: 1px solid var(--border-color);
         transition: var(--transition);
         position: relative;
         overflow: hidden;
+        cursor: pointer;
     }
     
     .feature-card::before {
@@ -173,19 +376,21 @@ st.markdown("""
         left: 0;
         right: 0;
         height: 4px;
-        background: var(--primary-gradient);
+        background: var(--gradient-primary);
     }
     
     .feature-card:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
-        border-color: rgba(255, 255, 255, 0.3);
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-xl);
+        border-color: var(--primary-color);
+        background: var(--card-hover);
     }
     
     .feature-icon {
         font-size: 3rem;
         margin-bottom: 1.5rem;
         display: block;
+        filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
     }
     
     .feature-title {
@@ -198,78 +403,82 @@ st.markdown("""
     .feature-description {
         color: var(--text-secondary);
         line-height: 1.6;
-        font-size: 1rem;
+        font-size: 0.95rem;
     }
     
-    /* Statistics Cards */
-    .stats-container {
+    /* Module Grid */
+    .module-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
         gap: 1.5rem;
-        margin: 3rem 0;
+        margin: 2rem 0;
     }
     
-    .stat-card {
+    .module-card {
         background: var(--card-bg);
-        backdrop-filter: blur(15px);
-        padding: 2rem;
+        backdrop-filter: blur(20px);
         border-radius: var(--border-radius);
-        text-align: center;
-        box-shadow: var(--shadow);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 2rem;
+        border: 1px solid var(--border-color);
         transition: var(--transition);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
     }
     
-    .stat-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    .module-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--gradient-primary);
     }
     
-    .stat-number {
-        font-size: 2.5rem;
-        font-weight: 800;
-        margin-bottom: 0.5rem;
-        background: var(--primary-gradient);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+    .module-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary-color);
+        background: var(--card-hover);
     }
     
-    .stat-label {
-        font-size: 1rem;
-        color: var(--text-secondary);
-        font-weight: 500;
-    }
-    
-    /* Status Indicators */
-    .status-indicator {
-        display: inline-flex;
+    .module-header {
+        display: flex;
         align-items: center;
-        gap: 0.5rem;
-        padding: 0.75rem 1.5rem;
-        border-radius: 25px;
-        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    
+    .module-icon {
+        font-size: 2rem;
+        margin-right: 1rem;
+        filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+    
+    .module-title {
+        font-size: 1.25rem;
         font-weight: 600;
-        margin: 0.5rem 0;
+        color: var(--text-primary);
+        margin: 0;
     }
     
-    .status-online {
-        background: rgba(46, 204, 113, 0.2);
-        color: #27ae60;
-        border: 2px solid rgba(46, 204, 113, 0.4);
+    .module-description {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-bottom: 1rem;
     }
     
-    .status-dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: currentColor;
-        animation: pulse 2s infinite;
-    }
-    
-    @keyframes pulse {
-        0% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.5; transform: scale(1.2); }
-        100% { opacity: 1; transform: scale(1); }
+    .module-category {
+        display: inline-block;
+        background: var(--gradient-primary);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
     }
     
     /* Animations */
@@ -284,32 +493,55 @@ st.markdown("""
         }
     }
     
+    @keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+    }
+    
     .animate-fade-in {
-        animation: fadeInUp 0.8s ease-out;
+        animation: fadeInUp 0.6s ease-out;
     }
     
-    /* Navigation Menu */
-    .nav-menu {
-        background: var(--card-bg);
-        backdrop-filter: blur(15px);
-        border-radius: var(--border-radius);
-        padding: 1.5rem;
-        margin: 1rem 0;
-        border: 1px solid rgba(255, 255, 255, 0.1);
+    .animate-pulse {
+        animation: pulse 2s infinite;
     }
     
-    .nav-item {
-        padding: 1rem;
-        margin: 0.5rem 0;
-        border-radius: 10px;
-        transition: var(--transition);
-        cursor: pointer;
-        border: 1px solid transparent;
+    /* Loading Spinner */
+    .loading-spinner {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid var(--border-color);
+        border-radius: 50%;
+        border-top-color: var(--primary-color);
+        animation: spin 1s ease-in-out infinite;
     }
     
-    .nav-item:hover {
-        background: rgba(255, 255, 255, 0.1);
-        border-color: rgba(255, 255, 255, 0.2);
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+    
+    /* Status Indicators */
+    .status-indicator {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 0.5rem;
+    }
+    
+    .status-online {
+        background: var(--success-color);
+        box-shadow: 0 0 8px var(--success-color);
+    }
+    
+    .status-offline {
+        background: var(--danger-color);
+        box-shadow: 0 0 8px var(--danger-color);
     }
     
     /* Responsive Design */
@@ -322,88 +554,71 @@ st.markdown("""
             grid-template-columns: 1fr;
         }
         
-        .stats-container {
-            grid-template-columns: repeat(2, 1fr);
+        .module-grid {
+            grid-template-columns: 1fr;
         }
-    }
-    
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-        width: 8px;
-    }
-    
-    ::-webkit-scrollbar-track {
-        background: rgba(255, 255, 255, 0.1);
-        border-radius: 4px;
-    }
-    
-    ::-webkit-scrollbar-thumb {
-        background: var(--primary-gradient);
-        border-radius: 4px;
-    }
-    
-    ::-webkit-scrollbar-thumb:hover {
-        background: var(--secondary-gradient);
     }
 </style>
 """, unsafe_allow_html=True)
 
-# ================= Enhanced Sidebar =================
-with st.sidebar:
-    st.markdown("""
-    <div class="profile-card animate-fade-in">
-        <img src="https://github.com/Dubeysatvik123/Images/blob/main/Satvik.jpg?raw=true" 
-             class="profile-image" width="120" alt="Profile">
-        <h3 style="color: white; margin: 0.5rem 0; font-weight: 600;">Satvik Dubey</h3>
-        <p style="color: rgba(255,255,255,0.8); margin: 0.5rem 0; font-size: 0.9rem;">Team No: 73</p>
-        <div class="status-indicator status-online">
-            <div class="status-dot"></div>
-            System Online
+# ================= Session State Management =================
+if 'current_page' not in st.session_state:
+    st.session_state.current_page = 'home'
+
+if 'selected_module' not in st.session_state:
+    st.session_state.selected_module = None
+
+# ================= Enhanced Navigation =================
+def create_sidebar():
+    with st.sidebar:
+        st.markdown("""
+        <div style="text-align: center; padding: 2rem 0;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🚀</div>
+            <div style="font-size: 1.2rem; font-weight: 600; color: var(--text-primary);">DevOps AI</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Unified Dashboard</div>
         </div>
-    </div>
-    """, unsafe_allow_html=True)
-    
-    st.markdown("---")
-    
-    # Enhanced navigation with categories
-    st.markdown("### 🎯 Navigation")
-    
-    # Main Categories
-    categories = {
-        "🏠 Home": "home",
-        "🤖 AI & Machine Learning": "ai_ml",
-        "📊 ML Dashboard": "ml_dashboard",
-        "📈 ML Regression": "ml_regress", 
-        "🛠️ DevOps & Infrastructure": "devops",
-        "🐳 Docker Automation": "dockermenu",
-        "☸️ Kubernetes Automation": "kubernetesmenue",
-        "🔁 AIOps": "aiops",
-        "🧱 Infrastructure as Code": "iac",
-        "☁️ AWS Automation": "awsautomate",
-        "💻 Development Tools": "dev_tools",
-        "🐧 Linux Tools": "linux",
-        "🐍 Python MultiTool": "pythonmenu",
-        "🤖 GenAI": "GENAI",
-        "🧑‍💻 Agentic AI": "testingagent",
-        "✍️ Prompt Engineering": "promptengineeing",
-        "🌐 Blog Automation": "github_automation",
-        "📝 Projects": "projects"
-    }
-    
-    selected = st.selectbox("Select a Module", list(categories.keys()))
-    
-    # Module status in sidebar
-    st.markdown("---")
-    st.markdown("### 📈 Module Status")
-    loaded_count = sum(1 for module in loaded_modules.values() if module is not None)
-    total_count = len(loaded_modules)
-    
-    col1, col2 = st.columns(2)
-    with col1:
-        st.metric("Loaded", loaded_count, f"/{total_count}")
-    with col2:
-        percentage = (loaded_count / total_count) * 100 if total_count > 0 else 0
-        st.metric("Success", f"{percentage:.0f}%")
+        """, unsafe_allow_html=True)
+        
+        # Navigation menu
+        st.markdown("### Navigation")
+        
+        # Home button
+        if st.button("🏠 Home", key="nav_home", use_container_width=True):
+            st.session_state.current_page = 'home'
+            st.rerun()
+        
+        # Modules by category
+        categories = {}
+        for module_name, module_info in MODULE_MAPPINGS.items():
+            category = module_info['category']
+            if category not in categories:
+                categories[category] = []
+            categories[category].append((module_name, module_info))
+        
+        for category, modules in categories.items():
+            st.markdown(f"**{category}**")
+            for module_name, module_info in modules:
+                if st.button(
+                    f"{module_info['icon']} {module_info['title']}", 
+                    key=f"nav_{module_name}",
+                    use_container_width=True
+                ):
+                    st.session_state.current_page = 'module'
+                    st.session_state.selected_module = module_name
+                    st.rerun()
+            st.markdown("---")
+        
+        # System status
+        st.markdown("### System Status")
+        loaded_count = len(loaded_modules)
+        total_count = len(MODULE_MAPPINGS)
+        
+        col1, col2 = st.columns(2)
+        with col1:
+            st.metric("Modules", loaded_count, f"/{total_count}")
+        with col2:
+            percentage = (loaded_count / total_count) * 100 if total_count > 0 else 0
+            st.metric("Success", f"{percentage:.0f}%")
 
 # ================= Enhanced Home Page =================
 def show_home():
@@ -441,98 +656,35 @@ def show_home():
     </div>
     """, unsafe_allow_html=True)
     
-    # Feature highlights
-    st.markdown("## ✨ Key Features")
+    # Module showcase
+    st.markdown("## 🎯 Available Modules")
     
-    features = [
-        {
-            "icon": "🧠",
-            "title": "Machine Learning Suite",
-            "description": "Advanced ML models including ANN, Linear Regression, and Classification algorithms with interactive dashboards and real-time analytics."
-        },
-        {
-            "icon": "🐳",
-            "title": "Container Orchestration",
-            "description": "Automated Docker and Kubernetes management with deployment pipelines, monitoring capabilities, and AI-powered optimization."
-        },
-        {
-            "icon": "☁️",
-            "title": "Cloud Integration",
-            "description": "Seamless AWS automation with Infrastructure as Code (IaC) for scalable cloud deployments and cost optimization."
-        },
-        {
-            "icon": "🤖",
-            "title": "AI-Powered Tools",
-            "description": "GenAI capabilities, Agentic AI systems, and advanced prompt engineering for intelligent automation and decision making."
-        },
-        {
-            "icon": "💻",
-            "title": "Development Toolkit",
-            "description": "Comprehensive Python tools, Linux utilities, and automated testing frameworks for enhanced developer productivity."
-        },
-        {
-            "icon": "📊",
-            "title": "Real-time Analytics",
-            "description": "Live dashboards and monitoring systems with AIOps integration for proactive issue resolution and performance optimization."
-        }
-    ]
+    # Group modules by category
+    categories = {}
+    for module_name, module_info in MODULE_MAPPINGS.items():
+        category = module_info['category']
+        if category not in categories:
+            categories[category] = []
+        categories[category].append((module_name, module_info))
     
-    # Create feature cards grid
-    cols = st.columns(2)
-    for i, feature in enumerate(features):
-        with cols[i % 2]:
-            st.markdown(f"""
-            <div class="feature-card">
-                <div class="feature-icon">{feature['icon']}</div>
-                <div class="feature-title">{feature['title']}</div>
-                <div class="feature-description">{feature['description']}</div>
-            </div>
-            """, unsafe_allow_html=True)
-    
-    # Getting started section
-    st.markdown("---")
-    st.markdown("## 🚀 Getting Started")
-    
-    col1, col2, col3 = st.columns(3)
-    
-    with col1:
-        st.markdown("""
-        <div class="nav-menu">
-            <h4>🎯 Step 1: Choose a Module</h4>
-            <p>Select from our comprehensive suite of tools in the sidebar navigation menu</p>
-        </div>
-        """, unsafe_allow_html=True)
-    
-    with col2:
-        st.markdown("""
-        <div class="nav-menu">
-            <h4>🔧 Step 2: Explore Features</h4>
-            <p>Discover interactive tools and advanced capabilities tailored for your needs</p>
-        </div>
-        """, unsafe_allow_html=True)
-    
-    with col3:
-        st.markdown("""
-        <div class="nav-menu">
-            <h4>⚡ Step 3: Leverage Power</h4>
-            <p>Utilize integrated capabilities to accelerate your development workflow</p>
-        </div>
-        """, unsafe_allow_html=True)
-    
-    # Footer
-    st.markdown("---")
-    st.markdown("""
-    <div style="text-align: center; padding: 3rem; color: var(--text-secondary);">
-        <p style="font-size: 1.1rem; margin-bottom: 1rem;">🌟 Built with ❤️ by <strong>Satvik Dubey</strong> (Team 73)</p>
-        <p style="font-style: italic; font-size: 1rem; margin: 0;">"Empowering innovation through integrated technology solutions"</p>
-    </div>
-    """, unsafe_allow_html=True)
+    for category, modules in categories.items():
+        st.markdown(f"### {category}")
+        
+        cols = st.columns(min(len(modules), 3))
+        for i, (module_name, module_info) in enumerate(modules):
+            with cols[i % 3]:
+                if st.button(
+                    f"{module_info['icon']} {module_info['title']}",
+                    key=f"home_{module_name}",
+                    use_container_width=True
+                ):
+                    st.session_state.current_page = 'module'
+                    st.session_state.selected_module = module_name
+                    st.rerun()
+        
+        st.markdown("---")
 
-# ================= Enhanced Routing =================
-def show_loading():
-    with st.spinner("🔄 Loading module..."):
-        time.sleep(0.5)
-
+# ================= Module Execution =================
 def run_module_safely(module_name):
     """Safely run a module with error handling"""
     if module_name in loaded_modules:
@@ -541,72 +693,36 @@ def run_module_safely(module_name):
             if hasattr(module, 'run'):
                 module.run()
             else:
-                st.error(f"Module {module_name} does not have a 'run' function")
+                st.error(f"Module {module_name} doesn't have a run function")
         except Exception as e:
-            st.error(f"Error running {module_name}: {str(e)}")
+            st.error(f"Error running module {module_name}: {str(e)}")
             st.code(traceback.format_exc())
     else:
-        st.error(f"Module {module_name} not found or failed to load")
+        st.error(f"Module {module_name} not found")
 
-# Route handling with categories
-category = categories.get(selected, "home")
+# ================= Main Application =================
+def main():
+    create_sidebar()
+    
+    if st.session_state.current_page == 'home':
+        show_home()
+    elif st.session_state.current_page == 'module' and st.session_state.selected_module:
+        module_name = st.session_state.selected_module
+        module_info = MODULE_MAPPINGS[module_name]
+        
+        # Module header
+        st.markdown(f"""
+        <div style="display: flex; align-items: center; margin-bottom: 2rem;">
+            <div style="font-size: 3rem; margin-right: 1rem;">{module_info['icon']}</div>
+            <div>
+                <h1 style="margin: 0; color: var(--text-primary);">{module_info['title']}</h1>
+                <p style="margin: 0; color: var(--text-secondary);">{module_info['description']}</p>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+        
+        # Run the module
+        run_module_safely(module_name)
 
-if category == "home":
-    show_home()
-elif category == "ai_ml":
-    st.title("🤖 AI & Machine Learning Hub")
-    st.info("Select a specific ML module from the sidebar to continue.")
-    ml_modules = [
-        {"name": "📊 ML Dashboard", "desc": "Interactive machine learning dashboard with visualizations"},
-        {"name": "📈 ML Regression", "desc": "Advanced regression analysis with data visualization"}
-    ]
-    for module in ml_modules:
-        st.markdown(f"**{module['name']}**: {module['desc']}")
-elif category == "ml_dashboard":
-    show_loading()
-    run_module_safely("ml_dashboard")
-elif category == "ml_regress":
-    show_loading()
-    run_module_safely("ml_regress")
-elif category == "devops":
-    st.title("🛠️ DevOps & Infrastructure Hub")
-    st.info("Select a specific DevOps tool from the sidebar to continue.")
-elif category == "dockermenu":
-    show_loading()
-    run_module_safely("dockermenu")
-elif category == "kubernetesmenue":
-    show_loading()
-    run_module_safely("kubernetesmenue")
-elif category == "aiops":
-    show_loading()
-    run_module_safely("testingagent")
-elif category == "iac":
-    show_loading()
-    run_module_safely("iac")
-elif category == "awsautomate":
-    show_loading()
-    run_module_safely("awsautomate")
-elif category == "dev_tools":
-    st.title("💻 Development Tools Hub")
-    st.info("Select a specific development tool from the sidebar to continue.")
-elif category == "linux":
-    show_loading()
-    run_module_safely("linux")
-elif category == "pythonmenu":
-    show_loading()
-    run_module_safely("pythonmenu")
-elif category == "GENAI":
-    show_loading()
-    run_module_safely("GENAI")
-elif category == "testingagent":
-    show_loading()
-    run_module_safely("testingagent")
-elif category == "promptengineeing":
-    show_loading()
-    run_module_safely("promptengineeing")
-elif category == "github_automation":
-    show_loading()
-    run_module_safely("github_automation")
-elif category == "projects":
-    show_loading()
-    run_module_safely("projects")
+if __name__ == "__main__":
+    main()
